@@ -1,0 +1,43 @@
+package com.todo.todolist.controller;
+
+import com.todo.todolist.dto.UserRequestDTO;
+import com.todo.todolist.entiryModel.User;
+import com.todo.todolist.services.UserService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/user")
+public class UserController {
+    private final UserService userService;
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @PostMapping
+    public ResponseEntity<?> addUser(@Valid @RequestBody UserRequestDTO req) {
+        return ResponseEntity.ok(userService.save(req));
+    }
+
+    @GetMapping
+    public ResponseEntity<?> getAllUsers() {
+        return ResponseEntity.ok(userService.findAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getUserById(@Valid @PathVariable Long id) {
+        return ResponseEntity.ok(userService.getById(id));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteUserById(@Valid @PathVariable Long id) {
+        return ResponseEntity.ok(userService.deleteById(id));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateUser(@Valid @PathVariable Long id, @RequestBody User user) {
+        return ResponseEntity.ok(userService.updateById(id, user));
+    }
+}
